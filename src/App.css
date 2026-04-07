@@ -1,0 +1,248 @@
+.table-wrap {
+  min-height: 100dvh;
+  padding: 1.2rem;
+  display: grid;
+  place-items: center;
+}
+
+.table {
+  width: min(980px, 100%);
+  border-radius: 28px;
+  border: 6px solid #f6d087;
+  padding: 1.2rem;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.14), transparent 30%),
+    radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.12), transparent 34%),
+    linear-gradient(140deg, #0f5e47, #1b8556 58%, #0e6740);
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.table::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 0.9px, transparent 0.9px);
+  background-size: 10px 10px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.table-header {
+  text-align: center;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.table-header h1 {
+  margin: 0;
+  color: #fff7dc;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.03em;
+  font-size: clamp(1.4rem, 3.6vw, 2.4rem);
+}
+
+.table-header p {
+  margin: 0.45rem 0 0;
+  color: #ffe9bb;
+  font-weight: 700;
+}
+
+.seat,
+.board,
+.controls {
+  position: relative;
+  z-index: 1;
+  border-radius: 18px;
+  padding: 0.85rem;
+  background: rgba(8, 40, 28, 0.35);
+  border: 1px solid rgba(255, 247, 220, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+.seat h2,
+.board h2 {
+  margin: 0 0 0.65rem;
+  color: #fff6cf;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.dealer {
+  margin-bottom: 0.75rem;
+}
+
+.board {
+  margin-bottom: 0.75rem;
+}
+
+.card-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.board-row {
+  justify-content: center;
+}
+
+.card,
+.card-slot {
+  width: 72px;
+  height: 102px;
+  border-radius: 10px;
+}
+
+.card {
+  background: #fffaf1;
+  border: 2px solid #2f2313;
+  box-shadow: 0 7px 0 #d6c3a0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop-in 280ms ease;
+}
+
+.card-slot {
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.13);
+}
+
+.card.red {
+  color: #d02d31;
+}
+
+.card.black {
+  color: #1f2432;
+}
+
+.card-back {
+  background:
+    repeating-linear-gradient(45deg, #214ba8, #214ba8 6px, #1c3877 6px, #1c3877 12px),
+    linear-gradient(200deg, #345ec0, #1f3c82);
+  border-color: #0b1d49;
+  box-shadow: 0 7px 0 #10295f;
+}
+
+.card-suit {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card-corner {
+  position: absolute;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.card-corner.top {
+  top: 0.25rem;
+  left: 0.4rem;
+}
+
+.card-corner.bottom {
+  right: 0.4rem;
+  bottom: 0.25rem;
+  transform: rotate(180deg);
+}
+
+.hand-name {
+  margin: 0.6rem 0 0;
+  color: #ffeec5;
+  font-weight: 700;
+  min-height: 1.3rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.status {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  background: #ffd768;
+  color: #3a1a00;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #cc9f2a;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.6);
+  opacity: 0.75;
+}
+
+button.ghost {
+  background: #f8f0d7;
+  box-shadow: 0 4px 0 #b4a788;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 700px) {
+  .table-wrap {
+    padding: 0.6rem;
+  }
+
+  .table {
+    border-width: 4px;
+    padding: 0.8rem;
+  }
+
+  .card,
+  .card-slot {
+    width: 56px;
+    height: 80px;
+  }
+
+  .card-suit {
+    font-size: 1.55rem;
+  }
+
+  .card-corner {
+    font-size: 0.86rem;
+  }
+}
